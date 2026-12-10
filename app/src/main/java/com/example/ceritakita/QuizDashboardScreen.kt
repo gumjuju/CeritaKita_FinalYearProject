@@ -141,9 +141,9 @@ fun QuizDashboardScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF6C9961),
-                    titleContentColor = Color.White,
-                    navigationIconContentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
         }
@@ -155,13 +155,13 @@ fun QuizDashboardScreen(
                     .padding(paddingValues),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = Color(0xFF6C9961))
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             }
         } else {
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.White)
+                    .background(MaterialTheme.colorScheme.background)
                     .padding(paddingValues)
                     .padding(horizontal = 20.dp)
             ) {
@@ -178,7 +178,7 @@ fun QuizDashboardScreen(
                         text = "Available Quizzes",
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -206,7 +206,7 @@ fun UserStatsCard(stats: UserQuizStats) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFF6C9961)
+            containerColor = MaterialTheme.colorScheme.primary
         ),
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
@@ -229,7 +229,7 @@ fun UserStatsCard(stats: UserQuizStats) {
                     text = "Your Quiz Stats",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = MaterialTheme.colorScheme.onPrimary
                 )
             }
 
@@ -269,7 +269,7 @@ fun UserStatsCard(stats: UserQuizStats) {
                     text = "Level ${stats.currentLevel}",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White
+                    color = MaterialTheme.colorScheme.onPrimary
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 LinearProgressIndicator(
@@ -279,7 +279,7 @@ fun UserStatsCard(stats: UserQuizStats) {
                         .height(8.dp)
                         .clip(RoundedCornerShape(4.dp)),
                     color = Color(0xFFFFD700),
-                    trackColor = Color.White.copy(alpha = 0.3f)
+                    trackColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.3f)
                 )
             }
         }
@@ -298,7 +298,7 @@ fun StatItem(
         Icon(
             imageVector = icon,
             contentDescription = label,
-            tint = Color.White,
+            tint = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.size(24.dp)
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -306,12 +306,12 @@ fun StatItem(
             text = value,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            color = MaterialTheme.colorScheme.onPrimary
         )
         Text(
             text = label,
             fontSize = 11.sp,
-            color = Color.White.copy(alpha = 0.9f)
+            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f)
         )
     }
 }
@@ -326,7 +326,11 @@ fun QuizTopicCard(
             .fillMaxWidth()
             .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(
-            containerColor = if (quiz.isCompleted) Color(0xFFE8F5E9) else Color.White
+            containerColor = if (quiz.isCompleted) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surface
+            }
         ),
         shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -341,13 +345,13 @@ fun QuizTopicCard(
             Surface(
                 modifier = Modifier.size(60.dp),
                 shape = RoundedCornerShape(12.dp),
-                color = Color(0xFFFDF0DA)
+                color = MaterialTheme.colorScheme.secondaryContainer
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.Default.Quiz,
                         contentDescription = "Quiz",
-                        tint = Color(0xFF6C9961),
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(32.dp)
                     )
                 }
@@ -362,13 +366,13 @@ fun QuizTopicCard(
                     text = quiz.title,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = quiz.description,
                     fontSize = 13.sp,
-                    color = Color.Gray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -398,7 +402,7 @@ fun QuizTopicCard(
                     Text(
                         text = "${quiz.totalQuestions} Questions",
                         fontSize = 12.sp,
-                        color = Color.Gray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                     if (quiz.isCompleted) {
@@ -416,7 +420,7 @@ fun QuizTopicCard(
             Icon(
                 imageVector = Icons.Default.ChevronRight,
                 contentDescription = "Start Quiz",
-                tint = Color.Gray
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

@@ -77,7 +77,7 @@ fun TutorialViewerScreen(
                         Text(
                             text = "${tutorial.steps.size} steps",
                             fontSize = 12.sp,
-                            color = Color.White.copy(alpha = 0.9f)
+                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f)
                         )
                     }
                 },
@@ -90,9 +90,9 @@ fun TutorialViewerScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF6C9961),
-                    titleContentColor = Color.White,
-                    navigationIconContentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
         }
@@ -100,7 +100,7 @@ fun TutorialViewerScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(paddingValues)
         ) {
             //  SINGLE SCROLLABLE LIST - All steps visible at once
@@ -124,7 +124,7 @@ fun TutorialViewerScreen(
             //  FIXED: Bottom button with proper padding
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                color = Color.White,
+                color = MaterialTheme.colorScheme.surface,
                 shadowElevation = 8.dp
             ) {
                 Column(
@@ -140,7 +140,11 @@ fun TutorialViewerScreen(
                             .height(56.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isCompleted) Color(0xFF4CAF50) else Color(0xFF6C9961)
+                            containerColor = if (isCompleted) {
+                                MaterialTheme.colorScheme.tertiary
+                            } else {
+                                MaterialTheme.colorScheme.primary
+                            }
                         )
                     ) {
                         if (isCompleted) {
@@ -191,7 +195,7 @@ fun TutorialStepCard(step: TutorialStep) {
             Surface(
                 modifier = Modifier.size(48.dp),
                 shape = CircleShape,
-                color = Color(0xFFE8F5E9)
+                color = MaterialTheme.colorScheme.primaryContainer
             ) {
                 Box(
                     contentAlignment = Alignment.Center
@@ -200,7 +204,7 @@ fun TutorialStepCard(step: TutorialStep) {
                         text = step.order.toString(),
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF6C9961)
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 }
             }
@@ -211,7 +215,7 @@ fun TutorialStepCard(step: TutorialStep) {
                 text = "Step ${step.order}",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
@@ -222,7 +226,7 @@ fun TutorialStepCard(step: TutorialStep) {
             text = step.title,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.Black,
+            color = MaterialTheme.colorScheme.onSurface,
             lineHeight = 28.sp
         )
 
@@ -246,14 +250,14 @@ fun TutorialStepCard(step: TutorialStep) {
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(
-                containerColor = Color(0xFFF5F5F5)
+                containerColor = MaterialTheme.colorScheme.surfaceVariant
             ),
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
                 text = step.description,
                 fontSize = 15.sp,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 lineHeight = 22.sp,
                 modifier = Modifier.padding(16.dp)
             )
@@ -262,7 +266,7 @@ fun TutorialStepCard(step: TutorialStep) {
         // Divider between steps (except last one)
         Spacer(modifier = Modifier.height(8.dp))
         Divider(
-            color = Color(0xFFE0E0E0),
+            color = MaterialTheme.colorScheme.outlineVariant,
             thickness = 1.dp,
             modifier = Modifier.padding(vertical = 8.dp)
         )

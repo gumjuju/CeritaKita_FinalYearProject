@@ -180,7 +180,7 @@ fun RegisterScreen(
             }
     }
 
-    Box(Modifier.fillMaxSize().background(Color.White)) {
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp).padding(bottom = 40.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -188,7 +188,8 @@ fun RegisterScreen(
             Spacer(Modifier.height(40.dp))
 
             Box(
-                Modifier.size(150.dp).clip(CircleShape).background(Color(0xFFFDF0DA)),
+                Modifier.size(150.dp).clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center
             ) {
                 Image(painterResource(R.drawable.login_logo), "", Modifier.size(120.dp), contentScale = ContentScale.Fit)
@@ -196,7 +197,11 @@ fun RegisterScreen(
 
             Spacer(Modifier.height(24.dp))
             Text("Get Started", fontSize = 28.sp, fontWeight = FontWeight.Bold)
-            Text("by creating a free account.", fontSize = 16.sp, color = Color.Gray)
+            Text(
+                "by creating a free account.",
+                fontSize = 16.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
             Spacer(Modifier.height(32.dp))
 
             OutlinedTextField(
@@ -207,8 +212,8 @@ fun RegisterScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF6C9961),
-                    unfocusedBorderColor = Color.Gray.copy(0.5f)
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true
             )
@@ -223,8 +228,8 @@ fun RegisterScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF6C9961),
-                    unfocusedBorderColor = Color.Gray.copy(0.5f)
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true
             )
@@ -239,8 +244,8 @@ fun RegisterScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF6C9961),
-                    unfocusedBorderColor = Color.Gray.copy(0.5f)
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true
             )
@@ -261,8 +266,8 @@ fun RegisterScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF6C9961),
-                    unfocusedBorderColor = Color.Gray.copy(0.5f)
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true
             )
@@ -272,7 +277,11 @@ fun RegisterScreen(
                 val (label, color, progress) = getPasswordStrength(password)
                 Column(Modifier.fillMaxWidth()) {
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-                        Text("Password Strength:", fontSize = 12.sp, color = Color.Gray)
+                        Text(
+                            "Password Strength:",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                         Text(label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = color)
                     }
                     Spacer(Modifier.height(4.dp))
@@ -280,7 +289,7 @@ fun RegisterScreen(
                         progress = { progress },
                         modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
                         color = color,
-                        trackColor = Color(0xFFE0E0E0)
+                        trackColor = MaterialTheme.colorScheme.outlineVariant
                     )
                 }
             }
@@ -289,7 +298,9 @@ fun RegisterScreen(
                 Spacer(Modifier.height(12.dp))
                 Card(
                     Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(Color(0xFFF5F5F5)),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant
+                    ),
                     shape = RoundedCornerShape(8.dp)
                 ) {
                     Column(Modifier.padding(12.dp)) {
@@ -306,11 +317,23 @@ fun RegisterScreen(
                                 Icon(
                                     if (met) Icons.Default.CheckCircle else Icons.Default.Cancel,
                                     null,
-                                    tint = if (met) Color(0xFF2E7D32) else Color.Gray,
+                                    tint = if (met) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(Modifier.width(8.dp))
-                                Text(req, fontSize = 12.sp, color = if (met) Color(0xFF2E7D32) else Color.Gray)
+                                Text(
+                                    req,
+                                    fontSize = 12.sp,
+                                    color = if (met) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    }
+                                )
                             }
                         }
                     }
@@ -328,13 +351,25 @@ fun RegisterScreen(
                 Spacer(Modifier.height(12.dp))
                 Card(
                     Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(Color(0xFFFFEBEE)),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.errorContainer
+                    ),
                     shape = RoundedCornerShape(8.dp)
                 ) {
                     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.Top) {
-                        Icon(Icons.Default.Warning, null, tint = Color(0xFFC62828), modifier = Modifier.size(20.dp))
+                        Icon(
+                            Icons.Default.Warning,
+                            null,
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(20.dp)
+                        )
                         Spacer(Modifier.width(8.dp))
-                        Text(errorMessage!!, color = Color(0xFFC62828), fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        Text(
+                            errorMessage!!,
+                            color = MaterialTheme.colorScheme.onErrorContainer,
+                            fontSize = 14.sp,
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
             }
@@ -344,16 +379,22 @@ fun RegisterScreen(
                 onClick = { registerWithEmail() },
                 modifier = Modifier.fillMaxWidth().height(56.dp),
                 shape = RoundedCornerShape(15.dp),
-                colors = ButtonDefaults.buttonColors(Color(0xFF6C9961)),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                ),
                 enabled = !isLoading
             ) {
                 if (isLoading) {
                     CircularProgressIndicator(
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(24.dp)
                     )
                 } else {
-                    Text("Create Account", color = Color.White, fontSize = 16.sp)
+                    Text(
+                        "Create Account",
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        fontSize = 16.sp
+                    )
                 }
 
             }
@@ -368,14 +409,28 @@ fun RegisterScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.AccountCircle, null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(12.dp))
-                    Text("Continue with Google", fontSize = 16.sp, color = Color.Black)
+                    Text(
+                        "Continue with Google",
+                        fontSize = 16.sp,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
                 }
             }
 
             Spacer(Modifier.height(24.dp))
             Row(horizontalArrangement = Arrangement.Center) {
-                Text("Already have an account? ", fontSize = 16.sp, color = Color.Gray)
-                Text("Sign In", fontSize = 16.sp, color = Color(0xFF2196F3), fontWeight = FontWeight.Medium, modifier = Modifier.clickable { onSwitchToLogin() })
+                Text(
+                    "Already have an account? ",
+                    fontSize = 16.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    "Sign In",
+                    fontSize = 16.sp,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.clickable { onSwitchToLogin() }
+                )
             }
             Spacer(Modifier.height(32.dp))
         }

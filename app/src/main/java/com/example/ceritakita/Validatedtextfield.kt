@@ -54,7 +54,7 @@ fun ValidatedTextField(
             placeholder = {
                 Text(
                     placeholder.ifEmpty { "Enter $label..." },
-                    color = Color.Gray.copy(alpha = 0.5f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                 )
             },
             modifier = Modifier.fillMaxWidth(),
@@ -78,7 +78,7 @@ fun ValidatedTextField(
                 text = validationError ?: "",
                 style = TextStyle(
                     fontSize = 12.sp,
-                    color = Color.Red
+                    color = MaterialTheme.colorScheme.error
                 ),
                 modifier = Modifier.weight(1f)
             )
@@ -88,7 +88,7 @@ fun ValidatedTextField(
                 text = "${value.length}/$maxLength",
                 style = TextStyle(
                     fontSize = 12.sp,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             )
         }
@@ -118,7 +118,7 @@ fun ValidatedTagField(
             placeholder = {
                 Text(
                     "folklore, Malaysian, legend (comma-separated)",
-                    color = Color.Gray.copy(alpha = 0.5f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                 )
             },
             modifier = Modifier.fillMaxWidth(),
@@ -131,13 +131,20 @@ fun ValidatedTagField(
                 ) {
                     Text(
                         text = "Separate tags with commas",
-                        style = TextStyle(fontSize = 12.sp, color = Color.Gray)
+                        style = TextStyle(
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     )
                     Text(
                         text = "$tagCount/${InputValidator.TAG_MAX_COUNT}",
                         style = TextStyle(
                             fontSize = 12.sp,
-                            color = if (isValid) Color.Gray else Color.Red
+                            color = if (isValid) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                MaterialTheme.colorScheme.error
+                            }
                         )
                     )
                 }
@@ -167,7 +174,10 @@ fun ValidatedTagField(
                 if (tags.size > 5) {
                     Text(
                         "+${tags.size - 5} more",
-                        style = TextStyle(fontSize = 12.sp, color = Color.Gray),
+                        style = TextStyle(
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        ),
                         modifier = Modifier.align(Alignment.CenterVertically)
                     )
                 }

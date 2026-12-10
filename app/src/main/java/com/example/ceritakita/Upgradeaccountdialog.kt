@@ -32,7 +32,7 @@ fun UpgradeAccountDialog(
                 .padding(16.dp),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
-                containerColor = Color.White
+                containerColor = MaterialTheme.colorScheme.surface
             )
         ) {
             Column(
@@ -54,7 +54,7 @@ fun UpgradeAccountDialog(
                     text = "Create Account to Continue",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center
                 )
 
@@ -64,7 +64,7 @@ fun UpgradeAccountDialog(
                 Text(
                     text = "$featureName requires a registered account to prevent misuse and ensure quality service for everyone.",
                     fontSize = 14.sp,
-                    color = Color.Gray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     lineHeight = 20.sp
                 )
@@ -75,7 +75,7 @@ fun UpgradeAccountDialog(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
-                        containerColor = Color(0xFFE8F5E9)
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
                     ),
                     shape = RoundedCornerShape(12.dp)
                 ) {
@@ -86,7 +86,7 @@ fun UpgradeAccountDialog(
                             text = "Benefits of Creating an Account:",
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFF2E7D32)
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Spacer(modifier = Modifier.height(8.dp))
 
@@ -107,7 +107,7 @@ fun UpgradeAccountDialog(
                         .height(50.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF6C9961)
+                        containerColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
                     Icon(
@@ -133,7 +133,7 @@ fun UpgradeAccountDialog(
                     Text(
                         text = "Continue as Guest",
                         fontSize = 14.sp,
-                        color = Color.Gray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
@@ -143,7 +143,7 @@ fun UpgradeAccountDialog(
                 Text(
                     text = "You can still browse stories, submit content, and take quizzes as a guest.",
                     fontSize = 11.sp,
-                    color = Color.Gray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     lineHeight = 14.sp
                 )
@@ -161,7 +161,7 @@ private fun BenefitRow(text: String) {
         Text(
             text = text,
             fontSize = 13.sp,
-            color = Color(0xFF1B5E20)
+            color = MaterialTheme.colorScheme.onPrimaryContainer
         )
     }
 }
@@ -178,7 +178,7 @@ fun AnonymousUserBanner(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFFFFF3E0)
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer
         ),
         shape = RoundedCornerShape(8.dp)
     ) {
@@ -205,12 +205,12 @@ fun AnonymousUserBanner(
                         text = "Guest Mode",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFFE65100)
+                        color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                     Text(
                         text = "Create an account to unlock all features",
                         fontSize = 11.sp,
-                        color = Color(0xFFBF360C)
+                        color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                 }
             }
@@ -220,7 +220,7 @@ fun AnonymousUserBanner(
                     text = "Upgrade",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color(0xFFE65100)
+                    color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
             }
         }

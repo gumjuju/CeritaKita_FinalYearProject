@@ -56,9 +56,9 @@ fun QuizResultScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF6C9961),
-                    titleContentColor = Color.White,
-                    navigationIconContentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
         }
@@ -66,7 +66,7 @@ fun QuizResultScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(paddingValues),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -86,7 +86,7 @@ fun QuizResultScreen(
                 text = if (stars >= 2) "Congrats! You win" else "Good Try!",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -99,7 +99,11 @@ fun QuizResultScreen(
                     Icon(
                         imageVector = if (index < stars) Icons.Default.Star else Icons.Default.StarBorder,
                         contentDescription = "Star ${index + 1}",
-                        tint = if (index < stars) Color(0xFFFFD700) else Color.Gray,
+                        tint = if (index < stars) {
+                            Color(0xFFFFD700)
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
                         modifier = Modifier.size(40.dp)
                     )
                 }
@@ -112,7 +116,7 @@ fun QuizResultScreen(
                 text = "Your Score: $score%",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF6C9961)
+                color = MaterialTheme.colorScheme.primary
             )
 
             Spacer(modifier = Modifier.height(40.dp))
@@ -125,7 +129,7 @@ fun QuizResultScreen(
                     .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF6C9961)
+                    containerColor = MaterialTheme.colorScheme.primary
                 )
             ) {
                 Icon(
@@ -136,7 +140,7 @@ fun QuizResultScreen(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "View Statistics",
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -152,7 +156,7 @@ fun QuizResultScreen(
                     .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = Color(0xFF6C9961)
+                    contentColor = MaterialTheme.colorScheme.primary
                 )
             ) {
                 Icon(
@@ -178,7 +182,7 @@ fun QuizResultScreen(
                     .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF6C9961)
+                    containerColor = MaterialTheme.colorScheme.primary
                 )
             ) {
                 Icon(
@@ -189,7 +193,7 @@ fun QuizResultScreen(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "Back to Dashboard",
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -217,6 +221,7 @@ fun QuizStatisticsScreen(
     } else {
         0
     }
+    val progressColor = MaterialTheme.colorScheme.primary
 
     Scaffold(
         topBar = {
@@ -237,9 +242,9 @@ fun QuizStatisticsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF6C9961),
-                    titleContentColor = Color.White,
-                    navigationIconContentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
         }
@@ -247,7 +252,7 @@ fun QuizStatisticsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(paddingValues)
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -272,7 +277,7 @@ fun QuizStatisticsScreen(
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val sweepAngle = (score / 100f) * 360f
                     drawArc(
-                        color = Color(0xFF6C9961),
+                        color = progressColor,
                         startAngle = -90f,
                         sweepAngle = sweepAngle,
                         useCenter = false,
@@ -288,12 +293,12 @@ fun QuizStatisticsScreen(
                         text = score.toString(),
                         fontSize = 64.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = "Your Score",
                         fontSize = 16.sp,
-                        color = Color.Gray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -355,7 +360,7 @@ fun QuizStatisticsScreen(
                     .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF6C9961)
+                    containerColor = MaterialTheme.colorScheme.primary
                 )
             ) {
                 Icon(
@@ -366,7 +371,7 @@ fun QuizStatisticsScreen(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "Share Score",
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -382,7 +387,7 @@ fun QuizStatisticsScreen(
                     .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = Color(0xFF6C9961)
+                    contentColor = MaterialTheme.colorScheme.primary
                 )
             ) {
                 Icon(
@@ -413,7 +418,7 @@ fun StatCard(
     Card(
         modifier = modifier.height(100.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFFF5F5F5)
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
         shape = RoundedCornerShape(16.dp)
     ) {
@@ -437,14 +442,14 @@ fun StatCard(
                     text = value,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = label,
                 fontSize = 12.sp,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

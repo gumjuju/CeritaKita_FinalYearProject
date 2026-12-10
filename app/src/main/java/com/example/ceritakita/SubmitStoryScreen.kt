@@ -214,12 +214,12 @@ fun SubmitStoryScreen(
             text = "Reference Image (Thumbnail)",
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color.Black
+            color = MaterialTheme.colorScheme.onSurface
         )
         Text(
             text = "This will be shown in the story list",
             fontSize = 12.sp,
-            color = Color.Gray
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(8.dp))
 
@@ -227,7 +227,7 @@ fun SubmitStoryScreen(
             onClick = { referenceImagePicker.launch("image/*") },
             enabled = !isUploading,
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF2196F3)
+                containerColor = MaterialTheme.colorScheme.primary
             )
         ) {
             Icon(Icons.Default.Image, contentDescription = null)
@@ -239,7 +239,9 @@ fun SubmitStoryScreen(
             Spacer(Modifier.height(8.dp))
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFE3F2FD))
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                )
             ) {
                 Row(
                     modifier = Modifier.padding(12.dp),
@@ -248,7 +250,7 @@ fun SubmitStoryScreen(
                     Icon(
                         Icons.Default.CheckCircle,
                         contentDescription = null,
-                        tint = Color(0xFF4CAF50)
+                        tint = MaterialTheme.colorScheme.primary
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
@@ -257,7 +259,11 @@ fun SubmitStoryScreen(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { referenceImageUri = null }) {
-                        Icon(Icons.Default.Close, contentDescription = "Remove", tint = Color.Gray)
+                        Icon(
+                            Icons.Default.Close,
+                            contentDescription = "Remove",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
@@ -281,7 +287,7 @@ fun SubmitStoryScreen(
                 text = "Upload ${storyType} File",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = when (storyType) {
@@ -290,7 +296,7 @@ fun SubmitStoryScreen(
                     else -> "Upload media file"
                 },
                 fontSize = 12.sp,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(8.dp))
 
@@ -305,7 +311,7 @@ fun SubmitStoryScreen(
                 },
                 enabled = !isUploading,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF6C9961)
+                    containerColor = MaterialTheme.colorScheme.primary
                 )
             ) {
                 Icon(
@@ -324,7 +330,9 @@ fun SubmitStoryScreen(
                 Spacer(Modifier.height(8.dp))
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F5E9))
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                    )
                 ) {
                     Row(
                         modifier = Modifier.padding(12.dp),
@@ -333,7 +341,7 @@ fun SubmitStoryScreen(
                         Icon(
                             Icons.Default.CheckCircle,
                             contentDescription = null,
-                            tint = Color(0xFF4CAF50)
+                            tint = MaterialTheme.colorScheme.primary
                         )
                         Spacer(Modifier.width(8.dp))
                         Column(modifier = Modifier.weight(1f)) {
@@ -345,17 +353,21 @@ fun SubmitStoryScreen(
                             Text(
                                 uri.lastPathSegment ?: "file",
                                 fontSize = 11.sp,
-                                color = Color.Gray
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             val fileSize = getFileSize(context, uri)
                             Text(
                                 "Size: ${formatFileSize(fileSize)}",
                                 fontSize = 11.sp,
-                                color = Color.Gray
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         IconButton(onClick = { multimediaUri = null }) {
-                            Icon(Icons.Default.Close, contentDescription = "Remove", tint = Color.Gray)
+                            Icon(
+                                Icons.Default.Close,
+                                contentDescription = "Remove",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }
@@ -370,7 +382,7 @@ fun SubmitStoryScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFFFEBEE)
+                    containerColor = MaterialTheme.colorScheme.errorContainer
                 ),
                 shape = RoundedCornerShape(8.dp)
             ) {
@@ -381,18 +393,22 @@ fun SubmitStoryScreen(
                     Icon(
                         Icons.Default.Warning,
                         contentDescription = null,
-                        tint = Color(0xFFD32F2F),
+                        tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(24.dp)
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = errorMessage!!,
-                        color = Color(0xFFC62828),
+                        color = MaterialTheme.colorScheme.onErrorContainer,
                         fontSize = 14.sp,
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { errorMessage = null }) {
-                        Icon(Icons.Default.Close, contentDescription = "Dismiss", tint = Color.Gray)
+                        Icon(
+                            Icons.Default.Close,
+                            contentDescription = "Dismiss",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
@@ -404,7 +420,7 @@ fun SubmitStoryScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFE3F2FD)
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
                 ),
                 shape = RoundedCornerShape(8.dp)
             ) {
@@ -415,14 +431,14 @@ fun SubmitStoryScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     CircularProgressIndicator(
-                        color = Color(0xFF2196F3),
+                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(40.dp)
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = uploadProgress,
                         fontSize = 14.sp,
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
                         fontWeight = FontWeight.Medium
                     )
                 }
@@ -575,10 +591,15 @@ fun SubmitStoryScreen(
                     title.isNotBlank() &&
                     description.isNotBlank() &&
                     narration.isNotBlank(),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6C9961))
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary
+            )
         ) {
             if (isUploading) {
-                CircularProgressIndicator(color = Color.White, modifier = Modifier.size(20.dp))
+                CircularProgressIndicator(
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(20.dp)
+                )
                 Spacer(Modifier.width(8.dp))
                 Text("Uploading...")
             } else {
@@ -594,7 +615,7 @@ fun SubmitStoryScreen(
             Text(
                 "Please fill in Title, Description, and Full Story to submit",
                 fontSize = 12.sp,
-                color = Color.Gray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth()
             )
         }

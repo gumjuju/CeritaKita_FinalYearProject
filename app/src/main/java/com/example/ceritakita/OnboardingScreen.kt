@@ -53,7 +53,7 @@ fun OnboardingScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier.fillMaxSize()
@@ -69,7 +69,7 @@ fun OnboardingScreen(
                 TextButton(onClick = { skipOnboarding() }) {
                     Text(
                         "Skip",
-                        color = Color.Gray,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 16.sp
                     )
                 }
@@ -107,8 +107,8 @@ fun OnboardingScreen(
                                 )
                                 .clip(RoundedCornerShape(4.dp))
                                 .background(
-                                    if (isSelected) Color(0xFF6C9961)
-                                    else Color(0xFFE0E0E0)
+                                    if (isSelected) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.outlineVariant
                                 )
                         )
                     }
@@ -132,7 +132,7 @@ fun OnboardingScreen(
                         .height(56.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF6C9961)
+                        containerColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
                     Text(
@@ -191,7 +191,7 @@ fun OnboardingSlideContent(
             text = slide.title,
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.Black,
+            color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center
         )
 
@@ -201,7 +201,7 @@ fun OnboardingSlideContent(
         Text(
             text = slide.description,
             fontSize = 16.sp,
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             lineHeight = 24.sp
         )

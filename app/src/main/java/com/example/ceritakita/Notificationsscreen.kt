@@ -91,9 +91,9 @@ fun NotificationsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.White,
-                    titleContentColor = Color.Black,
-                    navigationIconContentColor = Color.Black
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
         }
@@ -101,7 +101,7 @@ fun NotificationsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 16.dp)
@@ -111,13 +111,13 @@ fun NotificationsScreen(
                 text = "Manage Notifications",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = "Choose what notifications you want to receive",
                 fontSize = 14.sp,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -126,7 +126,11 @@ fun NotificationsScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = if (enableNotifications) Color(0xFFE8F5E9) else Color(0xFFF5F5F5)
+                    containerColor = if (enableNotifications) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceVariant
+                    }
                 ),
                 shape = RoundedCornerShape(12.dp)
             ) {
@@ -140,7 +144,11 @@ fun NotificationsScreen(
                         imageVector = if (enableNotifications) Icons.Default.Notifications
                         else Icons.Default.NotificationsOff,
                         contentDescription = "Notifications",
-                        tint = if (enableNotifications) Color(0xFF6C9961) else Color.Gray,
+                        tint = if (enableNotifications) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
                         modifier = Modifier.size(32.dp)
                     )
 
@@ -153,13 +161,13 @@ fun NotificationsScreen(
                             text = "Enable Notifications",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.Black
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = if (enableNotifications) "All notifications enabled"
                             else "Notifications are turned off",
                             fontSize = 13.sp,
-                            color = Color.Gray
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
@@ -167,10 +175,10 @@ fun NotificationsScreen(
                         checked = enableNotifications,
                         onCheckedChange = { enableNotifications = it },
                         colors = SwitchDefaults.colors(
-                            checkedThumbColor = Color.White,
-                            checkedTrackColor = Color(0xFF6C9961),
-                            uncheckedThumbColor = Color.White,
-                            uncheckedTrackColor = Color.Gray
+                            checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                            checkedTrackColor = MaterialTheme.colorScheme.primary,
+                            uncheckedThumbColor = MaterialTheme.colorScheme.surface,
+                            uncheckedTrackColor = MaterialTheme.colorScheme.outline
                         )
                     )
                 }
@@ -183,7 +191,7 @@ fun NotificationsScreen(
                 text = "Notification Types",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -240,7 +248,7 @@ fun NotificationsScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFE3F2FD)
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
                 ),
                 shape = RoundedCornerShape(12.dp)
             ) {
@@ -253,7 +261,7 @@ fun NotificationsScreen(
                     Icon(
                         imageVector = Icons.Default.Info,
                         contentDescription = "Info",
-                        tint = Color(0xFF2196F3),
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.size(24.dp)
                     )
 
@@ -264,13 +272,13 @@ fun NotificationsScreen(
                             text = "Notification Permissions",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color.Black
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "Make sure notifications are enabled in your device settings to receive updates.",
                             fontSize = 13.sp,
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
                             lineHeight = 18.sp
                         )
                     }
@@ -294,7 +302,7 @@ fun NotificationToggleItem(
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = Color.White
+            containerColor = MaterialTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
         shape = RoundedCornerShape(12.dp)
@@ -308,7 +316,11 @@ fun NotificationToggleItem(
             Icon(
                 imageVector = icon,
                 contentDescription = title,
-                tint = if (enabled && checked) Color(0xFF6C9961) else Color.Gray,
+                tint = if (enabled && checked) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
                 modifier = Modifier.size(24.dp)
             )
 
@@ -321,13 +333,17 @@ fun NotificationToggleItem(
                     text = title,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
-                    color = if (enabled) Color.Black else Color.Gray
+                    color = if (enabled) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = description,
                     fontSize = 13.sp,
-                    color = Color.Gray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 18.sp
                 )
             }
@@ -339,14 +355,14 @@ fun NotificationToggleItem(
                 onCheckedChange = onCheckedChange,
                 enabled = enabled,
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
-                    checkedTrackColor = Color(0xFF6C9961),
-                    uncheckedThumbColor = Color.White,
-                    uncheckedTrackColor = Color.Gray.copy(alpha = 0.5f),
-                    disabledCheckedThumbColor = Color.White,
-                    disabledCheckedTrackColor = Color.Gray.copy(alpha = 0.3f),
-                    disabledUncheckedThumbColor = Color.White,
-                    disabledUncheckedTrackColor = Color.Gray.copy(alpha = 0.2f)
+                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                    checkedTrackColor = MaterialTheme.colorScheme.primary,
+                    uncheckedThumbColor = MaterialTheme.colorScheme.surface,
+                    uncheckedTrackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                    disabledCheckedThumbColor = MaterialTheme.colorScheme.surface,
+                    disabledCheckedTrackColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
+                    disabledUncheckedThumbColor = MaterialTheme.colorScheme.surface,
+                    disabledUncheckedTrackColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f)
                 )
             )
         }

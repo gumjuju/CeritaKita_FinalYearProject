@@ -174,7 +174,7 @@ fun LoginScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -190,7 +190,7 @@ fun LoginScreen(
                 modifier = Modifier
                     .size(150.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFFDF0DA)),
+                    .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
@@ -207,13 +207,13 @@ fun LoginScreen(
                 text = "Welcome back",
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
             Text(
                 text = "sign in to access your account",
                 fontSize = 16.sp,
-                color = Color.Gray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp),
                 textAlign = TextAlign.Center
             )
@@ -227,7 +227,13 @@ fun LoginScreen(
                     errorMessage = null
                 },
                 label = { Text("Enter your email") },
-                leadingIcon = { Icon(Icons.Default.Email, contentDescription = null, tint = Color.Gray) },
+                leadingIcon = {
+                    Icon(
+                        Icons.Default.Email,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                },
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Email,
                     imeAction = ImeAction.Next
@@ -239,10 +245,10 @@ fun LoginScreen(
                 shape = RoundedCornerShape(12.dp),
                 singleLine = true,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF6C9961),
-                    unfocusedBorderColor = Color.Gray.copy(alpha = 0.5f),
-                    focusedLabelColor = Color(0xFF6C9961),
-                    cursorColor = Color(0xFF6C9961)
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    cursorColor = MaterialTheme.colorScheme.primary
                 )
             )
 
@@ -255,13 +261,19 @@ fun LoginScreen(
                     errorMessage = null
                 },
                 label = { Text("Password") },
-                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = Color.Gray) },
+                leadingIcon = {
+                    Icon(
+                        Icons.Default.Lock,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                },
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                         Icon(
                             if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                             contentDescription = if (passwordVisible) "Hide password" else "Show password",
-                            tint = Color.Gray
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 },
@@ -280,10 +292,10 @@ fun LoginScreen(
                 shape = RoundedCornerShape(12.dp),
                 singleLine = true,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF6C9961),
-                    unfocusedBorderColor = Color.Gray.copy(alpha = 0.5f),
-                    focusedLabelColor = Color(0xFF6C9961),
-                    cursorColor = Color(0xFF6C9961)
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    cursorColor = MaterialTheme.colorScheme.primary
                 )
             )
 
@@ -296,7 +308,7 @@ fun LoginScreen(
                 Text(
                     text = "Forgot Password?",
                     fontSize = 14.sp,
-                    color = Color(0xFF6C9961),
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.clickable {
                         showForgotPassword = true
@@ -310,9 +322,9 @@ fun LoginScreen(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
                         containerColor = if (errorMessage?.contains("sent", ignoreCase = true) == true) {
-                            Color(0xFFE8F5E9)
+                            MaterialTheme.colorScheme.primaryContainer
                         } else {
-                            Color(0xFFFFEBEE)
+                            MaterialTheme.colorScheme.errorContainer
                         }
                     ),
                     shape = RoundedCornerShape(8.dp)
@@ -329,9 +341,9 @@ fun LoginScreen(
                             },
                             contentDescription = null,
                             tint = if (errorMessage?.contains("sent", ignoreCase = true) == true) {
-                                Color(0xFF2E7D32)
+                                MaterialTheme.colorScheme.onPrimaryContainer
                             } else {
-                                Color(0xFFC62828)
+                                MaterialTheme.colorScheme.onErrorContainer
                             },
                             modifier = Modifier.size(20.dp)
                         )
@@ -339,9 +351,9 @@ fun LoginScreen(
                         Text(
                             text = errorMessage!!,
                             color = if (errorMessage?.contains("sent", ignoreCase = true) == true) {
-                                Color(0xFF2E7D32)
+                                MaterialTheme.colorScheme.onPrimaryContainer
                             } else {
-                                Color(0xFFC62828)
+                                MaterialTheme.colorScheme.onErrorContainer
                             },
                             fontSize = 14.sp,
                             modifier = Modifier.weight(1f)
@@ -359,10 +371,15 @@ fun LoginScreen(
                     .fillMaxWidth()
                     .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6C9961))
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                )
             ) {
                 if (isLoading) {
-                    CircularProgressIndicator(color = Color.White, modifier = Modifier.size(24.dp))
+                    CircularProgressIndicator(
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(24.dp)
+                    )
                 } else {
                     Text(text = "Next", fontSize = 16.sp, fontWeight = FontWeight.Medium)
                 }
@@ -372,7 +389,11 @@ fun LoginScreen(
 
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Divider(modifier = Modifier.weight(1f))
-                Text("  or  ", color = Color.Gray, fontSize = 14.sp)
+                Text(
+                    "  or  ",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 14.sp
+                )
                 Divider(modifier = Modifier.weight(1f))
             }
 
@@ -394,7 +415,11 @@ fun LoginScreen(
                         tint = Color.Unspecified
                     )
                     Spacer(modifier = Modifier.width(12.dp))
-                    Text("Continue with Google", fontSize = 16.sp, color = Color.Black)
+                    Text(
+                        "Continue with Google",
+                        fontSize = 16.sp,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
                 }
             }
 
@@ -405,17 +430,25 @@ fun LoginScreen(
                 enabled = !isLoading,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Continue as Guest", fontSize = 16.sp, color = Color(0xFF6C9961))
+                Text(
+                    "Continue as Guest",
+                    fontSize = 16.sp,
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
 
             Spacer(modifier = Modifier.height(32.dp))
 
             Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                Text("New member? ", fontSize = 16.sp, color = Color.Gray)
+                Text(
+                    "New member? ",
+                    fontSize = 16.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 Text(
                     "Register now",
                     fontSize = 16.sp,
-                    color = Color(0xFF2196F3),
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.clickable { onSwitchToRegister() }
                 )

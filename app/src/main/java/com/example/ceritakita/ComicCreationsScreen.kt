@@ -103,9 +103,9 @@ fun ComicCreationScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF6C9961),
-                    titleContentColor = Color.White,
-                    navigationIconContentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
         }
@@ -114,7 +114,7 @@ fun ComicCreationScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
@@ -122,7 +122,7 @@ fun ComicCreationScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFE3F2FD)
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
                 ),
                 shape = RoundedCornerShape(12.dp)
             ) {
@@ -133,7 +133,7 @@ fun ComicCreationScreen(
                     Icon(
                         Icons.Default.Info,
                         contentDescription = null,
-                        tint = Color(0xFF2196F3),
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.size(24.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
@@ -142,7 +142,7 @@ fun ComicCreationScreen(
                             "How it works",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.Black
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
@@ -152,7 +152,7 @@ fun ComicCreationScreen(
                                     "4. AI creates 4-6 comic panels\n" +
                                     "5. View your comic as a flipbook!",
                             fontSize = 14.sp,
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
                             lineHeight = 20.sp
                         )
                     }
@@ -166,7 +166,7 @@ fun ComicCreationScreen(
                 "Story Text",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -181,8 +181,8 @@ fun ComicCreationScreen(
                 },
                 enabled = !isGenerating,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF6C9961),
-                    unfocusedBorderColor = Color.Gray.copy(alpha = 0.3f)
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 )
             )
 
@@ -190,7 +190,7 @@ fun ComicCreationScreen(
             Text(
                 text = "${storyText.length} characters",
                 fontSize = 12.sp,
-                color = Color.Gray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp)
@@ -203,7 +203,7 @@ fun ComicCreationScreen(
                 "Comic Title",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -221,8 +221,8 @@ fun ComicCreationScreen(
                 },
                 enabled = !isGenerating,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF6C9961),
-                    unfocusedBorderColor = Color.Gray.copy(alpha = 0.3f)
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 trailingIcon = {
                     // AI Suggest Button
@@ -234,16 +234,16 @@ fun ComicCreationScreen(
                             CircularProgressIndicator(
                                 modifier = Modifier.size(20.dp),
                                 strokeWidth = 2.dp,
-                                color = Color(0xFF6C9961)
+                                color = MaterialTheme.colorScheme.primary
                             )
                         } else {
                             Icon(
                                 imageVector = Icons.Default.AutoAwesome,
                                 contentDescription = "AI Suggest Title",
                                 tint = if (storyText.length >= 50 && !isGenerating) {
-                                    Color(0xFF6C9961)
+                                    MaterialTheme.colorScheme.primary
                                 } else {
-                                    Color.Gray
+                                    MaterialTheme.colorScheme.onSurfaceVariant
                                 }
                             )
                         }
@@ -262,12 +262,16 @@ fun ComicCreationScreen(
                 Text(
                     text = "✨ Click sparkle icon to AI-suggest",
                     fontSize = 11.sp,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = "${comicTitle.length}/50",
                     fontSize = 11.sp,
-                    color = if (comicTitle.length > 45) Color(0xFFD32F2F) else Color.Gray
+                    color = if (comicTitle.length > 45) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
                 )
             }
 
@@ -278,14 +282,14 @@ fun ComicCreationScreen(
                 "Visual Style",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(8.dp))
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFF5F5F5)
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                 ),
                 onClick = { if (!isGenerating) showStyleDialog = true }
             ) {
@@ -301,18 +305,18 @@ fun ComicCreationScreen(
                             selectedStyle.displayName,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium,
-                            color = Color.Black
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             selectedStyle.styleModifier.take(60) + "...",
                             fontSize = 12.sp,
-                            color = Color.Gray
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Icon(
                         Icons.Default.ChevronRight,
                         contentDescription = "Change Style",
-                        tint = Color.Gray
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -324,7 +328,7 @@ fun ComicCreationScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
-                        containerColor = Color(0xFFF5F5F5)
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant
                     ),
                     shape = RoundedCornerShape(12.dp)
                 ) {
@@ -335,7 +339,7 @@ fun ComicCreationScreen(
                         CircularProgressIndicator(
                             progress = progress,
                             modifier = Modifier.size(64.dp),
-                            color = Color(0xFF6C9961),
+                            color = MaterialTheme.colorScheme.primary,
                             strokeWidth = 6.dp
                         )
 
@@ -345,7 +349,7 @@ fun ComicCreationScreen(
                             currentStep,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium,
-                            color = Color.Black
+                            color = MaterialTheme.colorScheme.onSurface
                         )
 
                         Spacer(modifier = Modifier.height(8.dp))
@@ -353,8 +357,8 @@ fun ComicCreationScreen(
                         LinearProgressIndicator(
                             progress = progress,
                             modifier = Modifier.fillMaxWidth(),
-                            color = Color(0xFF6C9961),
-                            trackColor = Color(0xFFE0E0E0)
+                            color = MaterialTheme.colorScheme.primary,
+                            trackColor = MaterialTheme.colorScheme.outlineVariant
                         )
 
                         Spacer(modifier = Modifier.height(8.dp))
@@ -362,7 +366,7 @@ fun ComicCreationScreen(
                         Text(
                             "${(progress * 100).toInt()}%",
                             fontSize = 14.sp,
-                            color = Color.Gray
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -400,12 +404,12 @@ fun ComicCreationScreen(
                 enabled = !isGenerating && storyText.length >= 100, // Title optional
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF6C9961)
+                    containerColor = MaterialTheme.colorScheme.primary
                 )
             ) {
                 if (isGenerating) {
                     CircularProgressIndicator(
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(24.dp)
                     )
                 } else {
@@ -425,7 +429,7 @@ fun ComicCreationScreen(
                 Text(
                     "Story must be at least 100 characters (currently ${storyText.length})",
                     fontSize = 12.sp,
-                    color = Color.Gray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -448,9 +452,9 @@ fun ComicCreationScreen(
                                 .padding(vertical = 4.dp),
                             colors = CardDefaults.cardColors(
                                 containerColor = if (style == selectedStyle) {
-                                    Color(0xFFE8F5E9)
+                                    MaterialTheme.colorScheme.primaryContainer
                                 } else {
-                                    Color.White
+                                    MaterialTheme.colorScheme.surface
                                 }
                             ),
                             onClick = {
@@ -465,13 +469,13 @@ fun ComicCreationScreen(
                                     style.displayName,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.Black
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     style.styleModifier,
                                     fontSize = 12.sp,
-                                    color = Color.Gray
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }

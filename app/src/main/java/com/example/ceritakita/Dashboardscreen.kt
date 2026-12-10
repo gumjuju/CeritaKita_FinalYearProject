@@ -84,7 +84,7 @@ fun DashboardScreen() {
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            CircularProgressIndicator(color = Color(0xFF6C9961))
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         }
         return
     }
@@ -92,7 +92,7 @@ fun DashboardScreen() {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFEFF2E6)),
+            .background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -101,7 +101,7 @@ fun DashboardScreen() {
                 text = "Dashboard & Analytics",
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
 
@@ -189,7 +189,7 @@ fun OverviewCard(
 ) {
     Card(
         modifier = modifier.height(100.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -203,7 +203,7 @@ fun OverviewCard(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = Color(0xFF6C9961),
+                tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp)
             )
 
@@ -211,13 +211,13 @@ fun OverviewCard(
                 text = value,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Text(
                 text = title,
                 fontSize = 12.sp,
-                color = Color.Gray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
         }
@@ -228,7 +228,7 @@ fun OverviewCard(
 fun ContentTypeCard(typeDistribution: Map<String, Int>) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -239,7 +239,7 @@ fun ContentTypeCard(typeDistribution: Map<String, Int>) {
                 text = "Content Type Distribution",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -264,12 +264,12 @@ fun ContentTypeItem(type: String, count: Int, total: Int) {
             Text(
                 text = type,
                 fontSize = 14.sp,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = "$count (${percentage.toInt()}%)",
                 fontSize = 14.sp,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
@@ -281,8 +281,8 @@ fun ContentTypeItem(type: String, count: Int, total: Int) {
                 .fillMaxWidth()
                 .height(6.dp)
                 .clip(RoundedCornerShape(3.dp)),
-            color = Color(0xFF6C9961),
-            trackColor = Color(0xFFE0E0E0)
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.outlineVariant
         )
     }
 }
@@ -310,7 +310,7 @@ fun RegionalDistributionPieCard(regionDistribution: Map<String, Int>) {
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -321,7 +321,7 @@ fun RegionalDistributionPieCard(regionDistribution: Map<String, Int>) {
                 text = "Regional Distribution",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -341,7 +341,7 @@ fun RegionalDistributionPieCard(regionDistribution: Map<String, Int>) {
                 Text(
                     text = "No regional data available",
                     fontSize = 14.sp,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -394,7 +394,7 @@ fun RegionalLegendItem(region: String, count: Int, color: Color) {
             Text(
                 text = region,
                 fontSize = 14.sp,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
 
@@ -402,7 +402,7 @@ fun RegionalLegendItem(region: String, count: Int, color: Color) {
             text = count.toString(),
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color(0xFF6C9961)
+            color = MaterialTheme.colorScheme.primary
         )
     }
 }
@@ -411,7 +411,7 @@ fun RegionalLegendItem(region: String, count: Int, color: Color) {
 fun LanguageDistributionBarCard(languageDistribution: Map<String, Int>) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -422,7 +422,7 @@ fun LanguageDistributionBarCard(languageDistribution: Map<String, Int>) {
                 text = "Language Distribution",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -442,7 +442,7 @@ fun LanguageDistributionBarCard(languageDistribution: Map<String, Int>) {
                 Text(
                     text = "No language data available",
                     fontSize = 14.sp,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -460,13 +460,13 @@ fun LanguageBarItem(language: String, count: Int, maxCount: Int) {
                 text = language,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = count.toString(),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF6C9961)
+                color = MaterialTheme.colorScheme.primary
             )
         }
 
@@ -478,8 +478,8 @@ fun LanguageBarItem(language: String, count: Int, maxCount: Int) {
                 .fillMaxWidth()
                 .height(8.dp)
                 .clip(RoundedCornerShape(4.dp)),
-            color = Color(0xFF6C9961),
-            trackColor = Color(0xFFE0E0E0)
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.outlineVariant
         )
     }
 }
@@ -488,7 +488,7 @@ fun LanguageBarItem(language: String, count: Int, maxCount: Int) {
 fun PopularTagsCard(popularTags: List<Pair<String, Int>>) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -499,7 +499,7 @@ fun PopularTagsCard(popularTags: List<Pair<String, Int>>) {
                 text = "Popular Tags",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -516,7 +516,7 @@ fun PopularTagsCard(popularTags: List<Pair<String, Int>>) {
                 Text(
                     text = "No tags available",
                     fontSize = 14.sp,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -528,10 +528,10 @@ fun TagChip(tag: String, count: Int) {
     Text(
         text = "$tag ($count)",
         fontSize = 12.sp,
-        color = Color.Black,
+        color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier
             .background(
-                Color(0xFFFFF59D),
+                MaterialTheme.colorScheme.secondaryContainer,
                 RoundedCornerShape(16.dp)
             )
             .padding(horizontal = 12.dp, vertical = 6.dp)
@@ -543,7 +543,7 @@ fun TagChip(tag: String, count: Int) {
 fun RecentActivityCard(recentlyViewedStories: List<FolkloreItem>) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -559,14 +559,14 @@ fun RecentActivityCard(recentlyViewedStories: List<FolkloreItem>) {
                     text = "Recently Viewed",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 //  Info icon
                 Icon(
                     imageVector = Icons.Default.Info,
                     contentDescription = "Info",
-                    tint = Color.Gray,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp)
                 )
             }
@@ -576,7 +576,7 @@ fun RecentActivityCard(recentlyViewedStories: List<FolkloreItem>) {
             Text(
                 text = "Stories you've recently opened",
                 fontSize = 12.sp,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -589,7 +589,7 @@ fun RecentActivityCard(recentlyViewedStories: List<FolkloreItem>) {
                     )
                     if (index < recentlyViewedStories.size - 1) {
                         Spacer(modifier = Modifier.height(8.dp))
-                        Divider(color = Color(0xFFE0E0E0))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         Spacer(modifier = Modifier.height(8.dp))
                     }
                 }
@@ -597,7 +597,7 @@ fun RecentActivityCard(recentlyViewedStories: List<FolkloreItem>) {
                 Text(
                     text = "No stories viewed yet. Start exploring!",
                     fontSize = 14.sp,
-                    color = Color.Gray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 8.dp)
                 )
             }
@@ -618,14 +618,14 @@ fun RecentActivityItem(
         Box(
             modifier = Modifier
                 .size(24.dp)
-                .background(Color(0xFF6C9961).copy(alpha = 0.1f), CircleShape),
+                .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = position.toString(),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF6C9961)
+                color = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
 
@@ -638,7 +638,7 @@ fun RecentActivityItem(
                 else -> Icons.Default.Article
             },
             contentDescription = null,
-            tint = Color(0xFF6C9961),
+            tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(20.dp)
         )
 
@@ -651,13 +651,13 @@ fun RecentActivityItem(
                 text = story.title,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1
             )
             Text(
                 text = "${story.type} • ${story.tags.take(2).joinToString(", ")}",
                 fontSize = 12.sp,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

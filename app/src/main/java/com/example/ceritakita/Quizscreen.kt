@@ -104,7 +104,7 @@ fun QuizScreen(
                         onBack()
                     }
                 ) {
-                    Text("Exit", color = Color(0xFFD32F2F))
+                    Text("Exit", color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
@@ -134,9 +134,9 @@ fun QuizScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFFC9C5A8),
-                    titleContentColor = Color.Black,
-                    navigationIconContentColor = Color.Black
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
         }
@@ -144,7 +144,7 @@ fun QuizScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
                 .padding(24.dp)
@@ -160,8 +160,8 @@ fun QuizScreen(
                         .weight(1f)
                         .height(12.dp)
                         .clip(RoundedCornerShape(6.dp)),
-                    color = Color(0xFFA8D5BA),
-                    trackColor = Color(0xFFE0E0E0)
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.outlineVariant
                 )
 
                 Spacer(modifier = Modifier.width(12.dp))
@@ -170,9 +170,9 @@ fun QuizScreen(
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = when {
-                        timeLeft <= 5 -> Color(0xFFFFCDD2) // Red warning (5 sec left)
-                        timeLeft <= 15 -> Color(0xFFFFF9C4) // Yellow warning (10 sec left)
-                        else -> Color(0xFFE0E0E0) // Normal gray
+                        timeLeft <= 5 -> MaterialTheme.colorScheme.errorContainer
+                        timeLeft <= 15 -> MaterialTheme.colorScheme.tertiaryContainer
+                        else -> MaterialTheme.colorScheme.surfaceVariant
                     },
                     modifier = Modifier.size(40.dp)
                 ) {
@@ -185,9 +185,9 @@ fun QuizScreen(
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = when {
-                                timeLeft <= 5 -> Color(0xFFD32F2F) // Red text
-                                timeLeft <= 15 -> Color(0xFFF57C00) // Orange text
-                                else -> Color.Black // Normal text
+                                timeLeft <= 5 -> MaterialTheme.colorScheme.onErrorContainer
+                                timeLeft <= 15 -> MaterialTheme.colorScheme.onTertiaryContainer
+                                else -> MaterialTheme.colorScheme.onSurface
                             }
                         )
                     }
@@ -201,7 +201,7 @@ fun QuizScreen(
                 text = "Question ${currentQuestionIndex + 1}/${questions.size}",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -212,7 +212,7 @@ fun QuizScreen(
                     text = question.question,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.onSurface,
                     lineHeight = 26.sp
                 )
 
@@ -265,7 +265,7 @@ fun QuizScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFFFFEBEE)
+                            containerColor = MaterialTheme.colorScheme.errorContainer
                         ),
                         shape = RoundedCornerShape(12.dp)
                     ) {
@@ -276,7 +276,7 @@ fun QuizScreen(
                             Icon(
                                 imageVector = Icons.Default.Timer,
                                 contentDescription = "Timeout",
-                                tint = Color(0xFFD32F2F),
+                                tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.size(24.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))
@@ -285,12 +285,12 @@ fun QuizScreen(
                                     text = "Time's Up!",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFD32F2F)
+                                    color = MaterialTheme.colorScheme.error
                                 )
                                 Text(
                                     text = "Correct answer: ${question.options[question.correctAnswer]}",
                                     fontSize = 14.sp,
-                                    color = Color.Black
+                                    color = MaterialTheme.colorScheme.onErrorContainer
                                 )
                             }
                         }
@@ -314,19 +314,17 @@ fun AnswerOptionButton(
     onClick: () -> Unit
 ) {
     val backgroundColor = when {
-        isCorrect -> Color(0xFFE8F5E9)  // Green for correct
-        isWrong -> Color(0xFFFFEBEE)    // Red for wrong
-        isSelected -> Color(0xFFE3F2FD) // Blue for selected
-        //  FIXED: Timeout with no selection → keep WHITE (no yellow/orange!)
-        else -> Color.White              // White for all other states
+        isCorrect -> MaterialTheme.colorScheme.primaryContainer
+        isWrong -> MaterialTheme.colorScheme.errorContainer
+        isSelected -> MaterialTheme.colorScheme.secondaryContainer
+        else -> MaterialTheme.colorScheme.surface
     }
 
     val borderColor = when {
-        isCorrect -> Color(0xFF4CAF50)           // Green border
-        isWrong -> Color(0xFFD32F2F)             // Red border
-        isSelected -> Color(0xFF2196F3)          // Blue border
-        //  FIXED: Timeout → keep GRAY border (not orange!)
-        else -> Color.Gray.copy(alpha = 0.3f)    // Gray border
+        isCorrect -> MaterialTheme.colorScheme.primary
+        isWrong -> MaterialTheme.colorScheme.error
+        isSelected -> MaterialTheme.colorScheme.secondary
+        else -> MaterialTheme.colorScheme.outlineVariant
     }
 
     OutlinedButton(
@@ -337,7 +335,7 @@ fun AnswerOptionButton(
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = backgroundColor,
-            contentColor = Color.Black
+            contentColor = MaterialTheme.colorScheme.onSurface
         ),
         border = BorderStroke(2.dp, borderColor)
     ) {
@@ -351,7 +349,7 @@ fun AnswerOptionButton(
                 //  FIXED: Only show color for correct (green) or wrong (red)
                 color = if (isCorrect) Color(0xFF4CAF50)
                 else if (isWrong) Color(0xFFD32F2F)
-                else Color(0xFFE0E0E0),  // Gray for everything else
+                else MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.size(32.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -360,7 +358,13 @@ fun AnswerOptionButton(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         //  FIXED: White text only for correct/wrong
-                        color = if (isCorrect || isWrong) Color.White else Color.Black
+                        color = if (isCorrect) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else if (isWrong) {
+                            MaterialTheme.colorScheme.onErrorContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
                     )
                 }
             }
@@ -371,7 +375,7 @@ fun AnswerOptionButton(
                 text = text,
                 fontSize = 15.sp,
                 modifier = Modifier.weight(1f),
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             // Show check/cross icon when answered

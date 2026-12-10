@@ -172,7 +172,7 @@ fun QuizContainer(
             contentAlignment = androidx.compose.ui.Alignment.Center
         ) {
             androidx.compose.material3.CircularProgressIndicator(
-                color = androidx.compose.ui.graphics.Color(0xFF6C9961)
+                color = androidx.compose.material3.MaterialTheme.colorScheme.primary
             )
         }
     } else {

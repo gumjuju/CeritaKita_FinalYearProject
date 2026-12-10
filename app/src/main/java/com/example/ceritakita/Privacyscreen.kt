@@ -38,9 +38,9 @@ fun PrivacyScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.White,
-                    titleContentColor = Color.Black,
-                    navigationIconContentColor = Color.Black
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
         }
@@ -48,7 +48,7 @@ fun PrivacyScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 16.dp)
@@ -58,13 +58,13 @@ fun PrivacyScreen(
                 text = "CeritaKita",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = "CeritaKita is built as a Free app for preserving and sharing Malaysian folklore. This SERVICE is provided at no cost and is intended for use as is.",
                 fontSize = 14.sp,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 lineHeight = 20.sp
             )
 
@@ -172,7 +172,7 @@ fun PrivacyScreen(
             Text(
                 text = "Last updated: January 13, 2026",
                 fontSize = 12.sp,
-                color = Color.Gray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Medium
             )
 
@@ -187,7 +187,7 @@ fun SectionTitle(title: String) {
         text = title,
         fontSize = 16.sp,
         fontWeight = FontWeight.Bold,
-        color = Color(0xFF6C9961)
+        color = MaterialTheme.colorScheme.primary
     )
     Spacer(modifier = Modifier.height(8.dp))
 }
@@ -197,7 +197,7 @@ fun SectionContent(content: String) {
     Text(
         text = content,
         fontSize = 14.sp,
-        color = Color.Black,
+        color = MaterialTheme.colorScheme.onSurface,
         lineHeight = 20.sp
     )
 }

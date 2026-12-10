@@ -278,7 +278,7 @@ fun StoryDetailScreen(
                     Text(
                         "CeritaKita",
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 },
                 navigationIcon = {
@@ -290,7 +290,7 @@ fun StoryDetailScreen(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
-                            tint = Color.Black
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 },
@@ -299,7 +299,7 @@ fun StoryDetailScreen(
                         Icon(
                             Icons.Default.Translate,
                             contentDescription = "Translate",
-                            tint = Color.Black
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
@@ -317,12 +317,12 @@ fun StoryDetailScreen(
                         Icon(
                             Icons.Default.Share,
                             contentDescription = "Share",
-                            tint = Color.Black
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFFD4E7C5)
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
                 )
             )
         },
@@ -336,7 +336,7 @@ fun StoryDetailScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding(),
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.surface,
                         shadowElevation = 16.dp,
                         tonalElevation = 8.dp
                     ) {
@@ -357,7 +357,7 @@ fun StoryDetailScreen(
                                     text = "Speed:",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium,
-                                    color = Color(0xFF555555)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 SpeedButton(
@@ -384,7 +384,7 @@ fun StoryDetailScreen(
 
                             Divider(
                                 modifier = Modifier.padding(vertical = 12.dp),
-                                color = Color(0xFFE0E0E0)
+                                color = MaterialTheme.colorScheme.outlineVariant
                             )
 
                             Row(
@@ -401,9 +401,9 @@ fun StoryDetailScreen(
                                         }
                                     },
                                     containerColor = when {
-                                        !ttsInitialized -> Color.Gray
-                                        isSpeaking -> Color(0xFFD32F2F)
-                                        else -> Color(0xFF6C9961)
+                                        !ttsInitialized -> MaterialTheme.colorScheme.onSurfaceVariant
+                                        isSpeaking -> MaterialTheme.colorScheme.error
+                                        else -> MaterialTheme.colorScheme.primary
                                     },
                                     modifier = Modifier.size(64.dp),
                                     elevation = FloatingActionButtonDefaults.elevation(
@@ -422,7 +422,7 @@ fun StoryDetailScreen(
                                         } else {
                                             "Start reading"
                                         },
-                                        tint = Color.White,
+                                        tint = MaterialTheme.colorScheme.onPrimary,
                                         modifier = Modifier.size(32.dp)
                                     )
                                 }
@@ -438,12 +438,12 @@ fun StoryDetailScreen(
                                         },
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = Color(0xFF333333)
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
                                         text = "Speed: ${speechRate}x",
                                         fontSize = 12.sp,
-                                        color = Color(0xFF888888),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.padding(top = 4.dp)
                                     )
                                 }
@@ -452,8 +452,8 @@ fun StoryDetailScreen(
                                     onClick = { stopReading() },
                                     enabled = isSpeaking || isPaused,
                                     colors = ButtonDefaults.filledTonalButtonColors(
-                                        containerColor = Color(0xFFFFEBEE),
-                                        contentColor = Color(0xFFD32F2F)
+                                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                                        contentColor = MaterialTheme.colorScheme.error
                                     ),
                                     modifier = Modifier.size(56.dp),
                                     contentPadding = PaddingValues(0.dp)
@@ -474,7 +474,7 @@ fun StoryDetailScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding(),
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.surface,
                         shadowElevation = 16.dp,
                         tonalElevation = 8.dp
                     ) {
@@ -507,9 +507,9 @@ fun StoryDetailScreen(
                                         }
                                     },
                                     containerColor = if (isAudioPlaying) {
-                                        Color(0xFFD32F2F)
+                                        MaterialTheme.colorScheme.error
                                     } else {
-                                        Color(0xFF6C9961)
+                                        MaterialTheme.colorScheme.primary
                                     },
                                     modifier = Modifier.size(64.dp),
                                     elevation = FloatingActionButtonDefaults.elevation(
@@ -528,7 +528,7 @@ fun StoryDetailScreen(
                                         } else {
                                             "Play audio"
                                         },
-                                        tint = Color.White,
+                                        tint = MaterialTheme.colorScheme.onPrimary,
                                         modifier = Modifier.size(32.dp)
                                     )
                                 }
@@ -544,7 +544,7 @@ fun StoryDetailScreen(
                                         },
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = Color(0xFF333333)
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
 
@@ -552,8 +552,8 @@ fun StoryDetailScreen(
                                     onClick = { stopAudio() },
                                     enabled = audioPlayer != null,
                                     colors = ButtonDefaults.filledTonalButtonColors(
-                                        containerColor = Color(0xFFFFEBEE),
-                                        contentColor = Color(0xFFD32F2F)
+                                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                                        contentColor = MaterialTheme.colorScheme.error
                                     ),
                                     modifier = Modifier.size(56.dp),
                                     contentPadding = PaddingValues(0.dp)
@@ -579,7 +579,7 @@ fun StoryDetailScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .verticalScroll(rememberScrollState())
                 .padding(24.dp)
         ) {
@@ -587,7 +587,7 @@ fun StoryDetailScreen(
                 text = "Story",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -596,7 +596,7 @@ fun StoryDetailScreen(
                 text = "Title: ${story.title}",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -635,7 +635,7 @@ fun StoryDetailScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFE8F5E9)
+                                containerColor = MaterialTheme.colorScheme.primaryContainer
                             )
                         ) {
                             Column(
@@ -647,7 +647,7 @@ fun StoryDetailScreen(
                                 Icon(
                                     imageVector = Icons.Default.AudioFile,
                                     contentDescription = "Audio Story",
-                                    tint = Color(0xFF6C9961),
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(80.dp)
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
@@ -655,13 +655,13 @@ fun StoryDetailScreen(
                                     text = "Audio Story",
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.Black
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
                                     text = "Use the player controls below to listen",
                                     fontSize = 14.sp,
-                                    color = Color.Gray,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center
                                 )
                             }
@@ -677,7 +677,7 @@ fun StoryDetailScreen(
                             text = "Story Illustration",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
-                            color = Color.Gray
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         AsyncImage(
@@ -715,7 +715,7 @@ fun StoryDetailScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFFFF9C4)
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
                 ),
                 shape = RoundedCornerShape(12.dp)
             ) {
@@ -727,7 +727,7 @@ fun StoryDetailScreen(
                         Icon(
                             imageVector = Icons.Default.Description,
                             contentDescription = null,
-                            tint = Color(0xFFF57C00),
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -735,7 +735,7 @@ fun StoryDetailScreen(
                             text = "Summary",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFFF57C00)
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                     }
                     Spacer(modifier = Modifier.height(12.dp))
@@ -744,7 +744,7 @@ fun StoryDetailScreen(
                         fontSize = 16.sp,
                         lineHeight = 24.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
                         fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                     )
                 }
@@ -757,7 +757,7 @@ fun StoryDetailScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
-                        containerColor = Color(0xFFE3F2FD)
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer
                     ),
                     shape = RoundedCornerShape(8.dp)
                 ) {
@@ -768,14 +768,14 @@ fun StoryDetailScreen(
                         Icon(
                             Icons.Default.Translate,
                             contentDescription = null,
-                            tint = Color(0xFF1976D2),
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "Translated to $selectedLanguage",
                             fontSize = 14.sp,
-                            color = Color(0xFF1976D2)
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                         Spacer(modifier = Modifier.weight(1f))
                         TextButton(onClick = { resetToOriginal() }) {
@@ -791,7 +791,7 @@ fun StoryDetailScreen(
                 text = displayNarration,
                 fontSize = 16.sp,
                 lineHeight = 24.sp,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Justify
             )
 
@@ -801,7 +801,7 @@ fun StoryDetailScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFF5F5F5)
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                 ),
                 shape = RoundedCornerShape(12.dp)
             ) {
@@ -812,7 +812,7 @@ fun StoryDetailScreen(
                         text = "Story Information",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))
@@ -845,7 +845,7 @@ fun StoryDetailScreen(
                             text = "Tags:",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color.Black
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Row(
@@ -938,7 +938,7 @@ fun NoMediaPlaceholder(message: String) {
             .fillMaxWidth()
             .height(280.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFFE0E0E0)),
+            .background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -947,13 +947,13 @@ fun NoMediaPlaceholder(message: String) {
             Icon(
                 imageVector = Icons.Default.HideImage,
                 contentDescription = null,
-                tint = Color.Gray,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(48.dp)
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = message,
-                color = Color.Gray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 16.sp
             )
         }
@@ -970,8 +970,16 @@ fun SpeedButton(
     Button(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (isSelected) Color(0xFF6C9961) else Color(0xFFF0F0F0),
-            contentColor = if (isSelected) Color.White else Color(0xFF666666)
+            containerColor = if (isSelected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.surfaceVariant
+            },
+            contentColor = if (isSelected) {
+                MaterialTheme.colorScheme.onPrimary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            }
         ),
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier
@@ -999,12 +1007,12 @@ fun MetadataRow(label: String, value: String) {
             text = label,
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color.Black
+            color = MaterialTheme.colorScheme.onSurface
         )
         Text(
             text = value,
             fontSize = 14.sp,
-            color = Color.DarkGray
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -1013,12 +1021,12 @@ fun MetadataRow(label: String, value: String) {
 fun TagChipSmall(tag: String) {
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = Color(0xFFE8F5E9)
+        color = MaterialTheme.colorScheme.primaryContainer
     ) {
         Text(
             text = tag,
             fontSize = 12.sp,
-            color = Color(0xFF2E7D32),
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
         )
     }

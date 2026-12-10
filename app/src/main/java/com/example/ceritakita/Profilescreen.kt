@@ -256,9 +256,9 @@ fun ProfileScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.White,
-                    titleContentColor = Color.Black,
-                    navigationIconContentColor = Color.Black
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
         }
@@ -271,16 +271,20 @@ fun ProfileScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    CircularProgressIndicator(color = Color(0xFF6C9961))
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text("Loading profile...", fontSize = 14.sp, color = Color.Gray)
+                    Text(
+                        "Loading profile...",
+                        fontSize = 14.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         } else {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.White)
+                    .background(MaterialTheme.colorScheme.background)
                     .padding(paddingValues)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp),
@@ -292,7 +296,7 @@ fun ProfileScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFFFFF9C4)
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer
                         ),
                         shape = RoundedCornerShape(12.dp)
                     ) {
@@ -303,14 +307,14 @@ fun ProfileScreen(
                             Icon(
                                 imageVector = Icons.Default.Info,
                                 contentDescription = null,
-                                tint = Color(0xFFF57C00),
+                                tint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 modifier = Modifier.size(24.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Text(
                                 text = "Guest mode: Profile editing is disabled. Create an account to edit your profile.",
                                 fontSize = 14.sp,
-                                color = Color.Black,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
                                 lineHeight = 20.sp
                             )
                         }
@@ -332,12 +336,12 @@ fun ProfileScreen(
                         modifier = Modifier
                             .size(120.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFFFDF9ED)),
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
                         contentAlignment = Alignment.Center
                     ) {
                         if (isUploadingPhoto) {
                             CircularProgressIndicator(
-                                color = Color(0xFF6C9961),
+                                color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(40.dp)
                             )
                         } else if (photoUrl.isNotBlank()) {
@@ -364,12 +368,12 @@ fun ProfileScreen(
                         Surface(
                             modifier = Modifier.size(36.dp),
                             shape = CircleShape,
-                            color = Color(0xFF6C9961)
+                            color = MaterialTheme.colorScheme.primary
                         ) {
                             Icon(
                                 imageVector = Icons.Default.CameraAlt,
                                 contentDescription = "Change Photo",
-                                tint = Color.White,
+                                tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.padding(8.dp)
                             )
                         }
@@ -382,7 +386,11 @@ fun ProfileScreen(
                     Text(
                         text = if (isUploadingPhoto) "Uploading to Cloudinary..." else "Tap to change photo",
                         fontSize = 12.sp,
-                        color = if (isUploadingPhoto) Color(0xFF6C9961) else Color.Gray
+                        color = if (isUploadingPhoto) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
                     )
                 }
 
@@ -393,7 +401,7 @@ fun ProfileScreen(
                     text = "Name",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
@@ -405,11 +413,11 @@ fun ProfileScreen(
                     shape = RoundedCornerShape(8.dp),
                     enabled = !isAnonymous && !isSaving && !isUploadingPhoto,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFF6C9961),
-                        unfocusedBorderColor = Color.Gray.copy(alpha = 0.3f),
-                        disabledBorderColor = Color.Gray.copy(alpha = 0.3f),
-                        disabledTextColor = Color.Gray,
-                        cursorColor = Color(0xFF6C9961)
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                        disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                        disabledTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        cursorColor = MaterialTheme.colorScheme.primary
                     ),
                     singleLine = true
                 )
@@ -421,7 +429,7 @@ fun ProfileScreen(
                     text = "Email",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
@@ -433,8 +441,8 @@ fun ProfileScreen(
                     shape = RoundedCornerShape(8.dp),
                     enabled = false,
                     colors = OutlinedTextFieldDefaults.colors(
-                        disabledBorderColor = Color.Gray.copy(alpha = 0.3f),
-                        disabledTextColor = Color.Gray
+                        disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                        disabledTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                     ),
                     singleLine = true,
                     trailingIcon = {
@@ -443,7 +451,7 @@ fun ProfileScreen(
                                 Icon(
                                     imageVector = Icons.Default.Info,
                                     contentDescription = "Email Info",
-                                    tint = Color.Gray
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -454,7 +462,7 @@ fun ProfileScreen(
                     Text(
                         text = "Email cannot be changed directly. Contact support to update.",
                         fontSize = 11.sp,
-                        color = Color.Gray,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 4.dp)
@@ -468,7 +476,7 @@ fun ProfileScreen(
                     text = "Password",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
@@ -480,8 +488,8 @@ fun ProfileScreen(
                     shape = RoundedCornerShape(8.dp),
                     enabled = false,
                     colors = OutlinedTextFieldDefaults.colors(
-                        disabledBorderColor = Color.Gray.copy(alpha = 0.3f),
-                        disabledTextColor = Color.Gray
+                        disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                        disabledTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                     ),
                     singleLine = true
                 )
@@ -490,7 +498,7 @@ fun ProfileScreen(
                     Text(
                         text = "To change password, use 'Forgot Password' on login screen.",
                         fontSize = 11.sp,
-                        color = Color.Gray,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 4.dp)
@@ -504,7 +512,7 @@ fun ProfileScreen(
                     text = "Date of Birth",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
@@ -516,11 +524,11 @@ fun ProfileScreen(
                     shape = RoundedCornerShape(8.dp),
                     placeholder = { Text("DD/MM/YYYY") },
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFF6C9961),
-                        unfocusedBorderColor = Color.Gray.copy(alpha = 0.3f),
-                        disabledBorderColor = Color.Gray.copy(alpha = 0.3f),
-                        disabledTextColor = Color.Gray,
-                        cursorColor = Color(0xFF6C9961)
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                        disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                        disabledTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        cursorColor = MaterialTheme.colorScheme.primary
                     ),
                     singleLine = true,
                     enabled = !isAnonymous && !isSaving && !isUploadingPhoto
@@ -530,7 +538,7 @@ fun ProfileScreen(
                     Text(
                         text = "Format: DD/MM/YYYY (e.g., 21/04/2003)",
                         fontSize = 11.sp,
-                        color = Color.Gray,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 4.dp)
@@ -544,7 +552,7 @@ fun ProfileScreen(
                     text = "Country/Region",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
@@ -576,10 +584,10 @@ fun ProfileScreen(
                         },
                         shape = RoundedCornerShape(8.dp),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color(0xFF6C9961),
-                            unfocusedBorderColor = Color.Gray.copy(alpha = 0.3f),
-                            disabledBorderColor = Color.Gray.copy(alpha = 0.3f),
-                            disabledTextColor = Color.Gray
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                            disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                            disabledTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                         ),
                         singleLine = true,
                         enabled = !isAnonymous && !isSaving && !isUploadingPhoto
@@ -607,7 +615,7 @@ fun ProfileScreen(
                     Text(
                         text = "Southeast Asian countries only",
                         fontSize = 11.sp,
-                        color = Color.Gray,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 4.dp)
@@ -625,13 +633,13 @@ fun ProfileScreen(
                             .height(56.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF6C9961)
+                            containerColor = MaterialTheme.colorScheme.primary
                         ),
                         enabled = !isSaving && !isUploadingPhoto && name.isNotBlank()
                     ) {
                         if (isSaving) {
                             CircularProgressIndicator(
-                                color = Color.White,
+                                color = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(24.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
@@ -639,7 +647,7 @@ fun ProfileScreen(
                         } else {
                             Text(
                                 text = "Save changes",
-                                color = Color.White,
+                                color = MaterialTheme.colorScheme.onPrimary,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -661,7 +669,7 @@ fun ProfileScreen(
                     .padding(16.dp),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.surface
                 )
             ) {
                 Column(
@@ -671,7 +679,7 @@ fun ProfileScreen(
                     Icon(
                         imageVector = Icons.Default.Photo,
                         contentDescription = "Change Photo",
-                        tint = Color(0xFF6C9961),
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(48.dp)
                     )
 
@@ -681,7 +689,7 @@ fun ProfileScreen(
                         text = "Change Profile Photo",
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -689,7 +697,7 @@ fun ProfileScreen(
                     Text(
                         text = "Choose a photo from your gallery",
                         fontSize = 14.sp,
-                        color = Color.Gray,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
                     )
 
@@ -704,7 +712,7 @@ fun ProfileScreen(
                             .height(48.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF6C9961)
+                            containerColor = MaterialTheme.colorScheme.primary
                         )
                     ) {
                         Icon(
@@ -728,7 +736,7 @@ fun ProfileScreen(
                         Text(
                             text = "Cancel",
                             fontSize = 16.sp,
-                            color = Color.Gray
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -744,7 +752,7 @@ fun ProfileScreen(
                 Icon(
                     imageVector = Icons.Default.Email,
                     contentDescription = "Email",
-                    tint = Color(0xFF6C9961),
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(32.dp)
                 )
             },
@@ -759,32 +767,32 @@ fun ProfileScreen(
                     Text(
                         text = "For security reasons, your email address cannot be changed directly in the app.",
                         fontSize = 14.sp,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = "To update your email address:",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "• Contact our support team at ceritakita@gmail.com",
                         fontSize = 13.sp,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "• Include your current email and new email address",
                         fontSize = 13.sp,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "• We'll verify your identity and update it for you",
                         fontSize = 13.sp,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
             },
@@ -794,12 +802,12 @@ fun ProfileScreen(
                 ) {
                     Text(
                         "Got it",
-                        color = Color(0xFF6C9961),
+                        color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Medium
                     )
                 }
             },
-            containerColor = Color.White
+            containerColor = MaterialTheme.colorScheme.surface
         )
     }
 }

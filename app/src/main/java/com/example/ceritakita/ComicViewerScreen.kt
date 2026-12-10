@@ -78,7 +78,7 @@ fun ComicViewerScreen(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            CircularProgressIndicator(color = Color(0xFF6C9961))
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         }
         return
     }
@@ -112,9 +112,9 @@ fun ComicViewerScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF6C9961),
-                    titleContentColor = Color.White,
-                    navigationIconContentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
         }
@@ -123,7 +123,7 @@ fun ComicViewerScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
         ) {
             HorizontalPager(
                 state = pagerState,
@@ -196,7 +196,11 @@ fun ComicViewerScreen(
                     Icon(
                         Icons.Default.ChevronLeft,
                         contentDescription = "Previous",
-                        tint = if (pagerState.currentPage > 0) Color(0xFF6C9961) else Color.Gray
+                        tint = if (pagerState.currentPage > 0) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
                     )
                 }
 
@@ -204,7 +208,7 @@ fun ComicViewerScreen(
                     text = "Page ${pagerState.currentPage + 1} / ${comic!!.panels.size}",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 IconButton(
@@ -220,7 +224,11 @@ fun ComicViewerScreen(
                     Icon(
                         Icons.Default.ChevronRight,
                         contentDescription = "Next",
-                        tint = if (pagerState.currentPage < comic!!.panels.size - 1) Color(0xFF6C9961) else Color.Gray
+                        tint = if (pagerState.currentPage < comic!!.panels.size - 1) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
                     )
                 }
             }

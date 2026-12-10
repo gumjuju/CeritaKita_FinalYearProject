@@ -8,6 +8,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -29,6 +30,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
+import com.example.ceritakita.ui.theme.AppThemeMode
 import com.example.ceritakita.ui.theme.CeritaKitaTheme
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
@@ -67,10 +70,33 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge()
         setContent {
-            CeritaKitaTheme {
+            val preferences = remember {
+                getSharedPreferences("ceritakita_prefs", Context.MODE_PRIVATE)
+            }
+            var themeMode by remember {
+                mutableStateOf(
+                    AppThemeMode.fromPreference(preferences.getString("app_theme_mode", null))
+                )
+            }
+
+            val isDarkTheme = themeMode.isDark(isSystemInDarkTheme())
+            CeritaKitaTheme(darkTheme = isDarkTheme) {
+                SideEffect {
+                    WindowCompat.getInsetsController(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = !isDarkTheme
+                        isAppearanceLightNavigationBars = !isDarkTheme
+                    }
+                }
                 AppNavigation(
                     googleSignInClient = googleSignInClient,
-                    auth = auth
+                    auth = auth,
+                    themeMode = themeMode,
+                    onThemeModeChange = { mode ->
+                        themeMode = mode
+                        preferences.edit()
+                            .putString("app_theme_mode", mode.preferenceValue)
+                            .apply()
+                    }
                 )
             }
         }
@@ -87,7 +113,9 @@ sealed class BottomNavItem(val label: String, val icon: ImageVector) {
 @Composable
 fun AppNavigation(
     googleSignInClient: GoogleSignInClient,
-    auth: FirebaseAuth
+    auth: FirebaseAuth,
+    themeMode: AppThemeMode,
+    onThemeModeChange: (AppThemeMode) -> Unit
 ) {
     val context = LocalContext.current  //  ADD THIS
     var currentScreen by remember { mutableStateOf("splash") }
@@ -138,6 +166,8 @@ fun AppNavigation(
 
         "main" -> MainAppScreen(
             onNavigate = { currentScreen = it },
+            themeMode = themeMode,
+            onThemeModeChange = onThemeModeChange,
             onLogout = {
                 auth.signOut()
                 googleSignInClient.signOut()
@@ -172,14 +202,14 @@ fun SplashScreen(onSplashComplete: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = Color(0xFF6C9961)),
+            .background(MaterialTheme.colorScheme.primary),
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
                 .size(400.dp)
                 .clip(CircleShape)
-                .background(Color(0xFFFDF9ED)),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             Image(
@@ -216,6 +246,8 @@ fun AuthenticationScreen(
 @Composable
 fun MainAppScreen(
     onNavigate: (String) -> Unit,
+    themeMode: AppThemeMode,
+    onThemeModeChange: (AppThemeMode) -> Unit,
     onLogout: () -> Unit
 ) {
     var selectedScreen by remember { mutableStateOf<BottomNavItem>(BottomNavItem.Home) }
@@ -456,6 +488,8 @@ fun MainAppScreen(
     if (showSettings) {
         SettingsScreen(
             onBack = { showSettings = false },
+            themeMode = themeMode,
+            onThemeModeChange = onThemeModeChange,
             onNavigateToProfile = { showProfile = true },
             onNavigateToNotifications = { showNotifications = true },
             onNavigateToPrivacy = { showPrivacy = true },
@@ -489,7 +523,11 @@ fun MainAppScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text("CeritaKita", fontWeight = FontWeight.Bold) },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color(0xFF6C9961)),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    actionIconContentColor = MaterialTheme.colorScheme.onPrimary
+                ),
                 actions = {
                     IconButton(onClick = { showSettings = true }) {
                         Icon(Icons.Default.Settings, contentDescription = "Settings")
@@ -498,7 +536,10 @@ fun MainAppScreen(
             )
         },
         bottomBar = {
-            NavigationBar(containerColor = Color.LightGray) {
+            NavigationBar(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface
+            ) {
                 listOf(
                     BottomNavItem.Home,
                     BottomNavItem.Submit,
@@ -509,12 +550,19 @@ fun MainAppScreen(
                         selected = selectedScreen == item,
                         onClick = { selectedScreen = item },
                         icon = { Icon(item.icon, contentDescription = item.label) },
-                        label = { Text(item.label) }
+                        label = { Text(item.label) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     )
                 }
             }
         },
-        containerColor = Color(0xFFEFF2E6)
+        containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
             when (selectedScreen) {
@@ -533,7 +581,7 @@ fun MainAppScreen(
                                     Icon(
                                         imageVector = Icons.Default.Close,
                                         contentDescription = "Clear search",
-                                        tint = Color.Gray
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
@@ -551,7 +599,7 @@ fun MainAppScreen(
                             .padding(horizontal = 8.dp, vertical = 8.dp)
                             .clickable { showQuizDashboard = true },
                         colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFF6C9961)
+                            containerColor = MaterialTheme.colorScheme.primary
                         ),
                         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
                         shape = RoundedCornerShape(16.dp)
@@ -569,7 +617,7 @@ fun MainAppScreen(
                                 Icon(
                                     imageVector = Icons.Default.Quiz,
                                     contentDescription = "Quiz",
-                                    tint = Color.White,
+                                    tint = MaterialTheme.colorScheme.onPrimary,
                                     modifier = Modifier.size(32.dp)
                                 )
                                 Spacer(modifier = Modifier.width(16.dp))
@@ -578,19 +626,19 @@ fun MainAppScreen(
                                         text = "Test Your Knowledge",
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color.White
+                                        color = MaterialTheme.colorScheme.onPrimary
                                     )
                                     Text(
                                         text = "Take quizzes on Malaysian folklore",
                                         fontSize = 13.sp,
-                                        color = Color.White.copy(alpha = 0.9f)
+                                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f)
                                     )
                                 }
                             }
                             Icon(
                                 imageVector = Icons.Default.ChevronRight,
                                 contentDescription = "Start Quiz",
-                                tint = Color.White,
+                                tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(24.dp)
                             )
                         }
@@ -603,7 +651,9 @@ fun MainAppScreen(
                                     .fillMaxWidth()
                                     .padding(vertical = 4.dp)
                                     .clickable { selectedStory = item },  // Opens StoryDetailScreen
-                                colors = CardDefaults.cardColors(containerColor = Color.White),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surface
+                                ),
                                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                                 shape = RoundedCornerShape(12.dp)
                             ) {
@@ -629,7 +679,7 @@ fun MainAppScreen(
                                             text = item.title,
                                             fontSize = 18.sp,
                                             fontWeight = FontWeight.SemiBold,
-                                            color = Color.Black
+                                            color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Spacer(modifier = Modifier.height(6.dp))
 
@@ -643,13 +693,13 @@ fun MainAppScreen(
                                                 },
                                                 contentDescription = item.type,
                                                 modifier = Modifier.size(16.dp),
-                                                tint = Color(0xFF6C9961)
+                                                tint = MaterialTheme.colorScheme.primary
                                             )
                                             Spacer(modifier = Modifier.width(4.dp))
                                             Text(
                                                 text = item.type,
                                                 fontSize = 11.sp,
-                                                color = Color.Gray
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                         }
 
@@ -661,9 +711,12 @@ fun MainAppScreen(
                                                 Text(
                                                     text = tag,
                                                     fontSize = 12.sp,
-                                                    color = Color.Black,
+                                                    color = MaterialTheme.colorScheme.onSurface,
                                                     modifier = Modifier
-                                                        .background(Color(0xFFFFF59D), RoundedCornerShape(6.dp))
+                                                        .background(
+                                                            MaterialTheme.colorScheme.secondaryContainer,
+                                                            RoundedCornerShape(6.dp)
+                                                        )
                                                         .padding(horizontal = 6.dp, vertical = 4.dp)
                                                 )
                                             }

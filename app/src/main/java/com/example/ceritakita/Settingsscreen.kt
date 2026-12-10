@@ -1,12 +1,16 @@
 package com.example.ceritakita
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,14 +18,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ceritakita.ui.theme.AppThemeMode
+import com.google.firebase.auth.FirebaseAuth
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
+    themeMode: AppThemeMode,
+    onThemeModeChange: (AppThemeMode) -> Unit,
     onNavigateToProfile: () -> Unit,
     onNavigateToNotifications: () -> Unit,
     onNavigateToPrivacy: () -> Unit,
@@ -32,6 +41,10 @@ fun SettingsScreen(
 ) {
     var showLogoutDialog by remember { mutableStateOf(false) }
     var showSwitchAccountDialog by remember { mutableStateOf(false) }
+    val currentUser = remember { FirebaseAuth.getInstance().currentUser }
+    val accountSubtitle = currentUser?.displayName?.takeIf { it.isNotBlank() }
+        ?: currentUser?.email
+        ?: "Manage your profile details"
 
     Scaffold(
         topBar = {
@@ -46,117 +59,149 @@ fun SettingsScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back"
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.White,
-                    titleContentColor = Color.Black,
-                    navigationIconContentColor = Color.Black
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
-        }
+        },
+        containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            Spacer(modifier = Modifier.height(24.dp))
+            SettingsGroup(title = "Account") {
+                SettingsMenuItem(
+                    icon = Icons.Default.Person,
+                    title = "Profile",
+                    subtitle = accountSubtitle,
+                    showDivider = false,
+                    onClick = onNavigateToProfile
+                )
+            }
 
-            // Settings Menu Items
-            SettingsMenuItem(
-                icon = Icons.Default.Person,
-                title = "Profile",
-                onClick = onNavigateToProfile
-            )
-
-            SettingsMenuItem(
-                icon = Icons.Default.School,
-                title = "User Guide",
-                onClick = onNavigateToUserGuide
-            )
-
-            SettingsMenuItem(
-                icon = Icons.Default.Notifications,
-                title = "Notifications",
-                onClick = onNavigateToNotifications
-            )
-
-            SettingsMenuItem(
-                icon = Icons.Default.Lock,
-                title = "Privacy",
-                onClick = onNavigateToPrivacy
-            )
-
-            SettingsMenuItem(
-                icon = Icons.Default.Security,
-                title = "Security",
-                onClick = onNavigateToSecurity
-            )
-
-            SettingsMenuItem(
-                icon = Icons.Default.Info,
-                title = "About",
-                onClick = onNavigateToAbout
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Logins Section
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFF5F5F5)
-                ),
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp)
-                ) {
+            SettingsGroup(title = "Preferences") {
+                SettingsMenuItem(
+                    icon = Icons.Default.Notifications,
+                    title = "Notifications",
+                    onClick = onNavigateToNotifications
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Logins",
-                        fontSize = 16.sp,
+                        text = "Appearance",
+                        style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color.Black,
-                        modifier = Modifier.padding(bottom = 12.dp)
+                        color = MaterialTheme.colorScheme.onSurface
                     )
-
-                    //  FIXED: Switch accounts button now functional
-                    TextButton(
-                        onClick = { showSwitchAccountDialog = true },  // CHANGED
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            text = "switch accounts",
-                            color = Color.Black,
-                            modifier = Modifier.weight(1f),
-                            fontSize = 15.sp
-                        )
-                    }
-
-                    Divider(color = Color.Gray.copy(alpha = 0.2f))
-
-                    TextButton(
-                        onClick = { showLogoutDialog = true },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            text = "Log out",
-                            color = Color(0xFFD32F2F),
-                            modifier = Modifier.weight(1f),
-                            fontSize = 15.sp
-                        )
+                    Text(
+                        text = "Choose how CeritaKita looks",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
+                    )
+                    AppThemeMode.entries.forEach { mode ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .selectable(
+                                    selected = themeMode == mode,
+                                    role = Role.RadioButton,
+                                    onClick = { onThemeModeChange(mode) }
+                                )
+                                .padding(horizontal = 8.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = themeMode == mode,
+                                onClick = null,
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = MaterialTheme.colorScheme.primary,
+                                    unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            )
+                            Text(
+                                text = mode.label,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(start = 12.dp)
+                            )
+                        }
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            SettingsGroup(title = "Privacy & security") {
+                SettingsMenuItem(
+                    icon = Icons.Default.Lock,
+                    title = "Privacy",
+                    onClick = onNavigateToPrivacy
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SettingsMenuItem(
+                    icon = Icons.Default.Security,
+                    title = "Security",
+                    showDivider = false,
+                    onClick = onNavigateToSecurity
+                )
+            }
+
+            SettingsGroup(title = "Support") {
+                SettingsMenuItem(
+                    icon = Icons.Default.School,
+                    title = "User Guide",
+                    onClick = onNavigateToUserGuide
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SettingsMenuItem(
+                    icon = Icons.Default.Info,
+                    title = "About",
+                    showDivider = false,
+                    onClick = onNavigateToAbout
+                )
+            }
+
+            SettingsGroup(title = "Account switching") {
+                SettingsMenuItem(
+                    icon = Icons.Default.SwitchAccount,
+                    title = "Switch account",
+                    subtitle = "Sign out to use another account",
+                    showDivider = false,
+                    onClick = { showSwitchAccountDialog = true }
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            TextButton(
+                onClick = { showLogoutDialog = true },
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.error
+                )
+            ) {
+                Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null)
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = "Log out",
+                    modifier = Modifier.weight(1f),
+                    fontSize = 15.sp
+                )
+            }
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 
@@ -173,7 +218,7 @@ fun SettingsScreen(
                         onLogout()
                     }
                 ) {
-                    Text("Log Out", color = Color(0xFFD32F2F))
+                    Text("Log Out", color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
@@ -192,7 +237,7 @@ fun SettingsScreen(
                 Icon(
                     imageVector = Icons.Default.SwitchAccount,
                     contentDescription = "Switch Account",
-                    tint = Color(0xFF6C9961),
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(32.dp)
                 )
             },
@@ -207,7 +252,7 @@ fun SettingsScreen(
                     Text(
                         text = "To switch accounts, you need to:",
                         fontSize = 14.sp,
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(bottom = 12.dp)
                     )
 
@@ -219,13 +264,13 @@ fun SettingsScreen(
                             imageVector = Icons.Default.Circle,
                             contentDescription = null,
                             modifier = Modifier.size(8.dp).padding(top = 4.dp),
-                            tint = Color(0xFF6C9961)
+                            tint = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "Log out of your current account",
                             fontSize = 13.sp,
-                            color = Color.Black
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
@@ -237,13 +282,13 @@ fun SettingsScreen(
                             imageVector = Icons.Default.Circle,
                             contentDescription = null,
                             modifier = Modifier.size(8.dp).padding(top = 4.dp),
-                            tint = Color(0xFF6C9961)
+                            tint = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "Sign in with a different account",
                             fontSize = 13.sp,
-                            color = Color.Black
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
@@ -253,7 +298,7 @@ fun SettingsScreen(
                         text = "Would you like to log out now?",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
             },
@@ -264,57 +309,109 @@ fun SettingsScreen(
                         onLogout()  // Log out to switch accounts
                     },
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF6C9961)
+                        containerColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
-                    Text("Log Out", color = Color.White)
+                    Text("Log Out", color = MaterialTheme.colorScheme.onPrimary)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showSwitchAccountDialog = false }) {
-                    Text("Cancel", color = Color.Gray)
+                    Text("Cancel", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             },
-            containerColor = Color.White
+            containerColor = MaterialTheme.colorScheme.surface
         )
     }
 }
 
 @Composable
-fun SettingsMenuItem(
-    icon: ImageVector,
+private fun SettingsGroup(
     title: String,
-    onClick: () -> Unit
+    content: @Composable ColumnScope.() -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = title,
-            tint = Color.Black,
-            modifier = Modifier.size(24.dp)
-        )
-
-        Spacer(modifier = Modifier.width(16.dp))
-
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = title,
-            fontSize = 16.sp,
-            color = Color.Black,
-            modifier = Modifier.weight(1f)
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 4.dp)
         )
-
-        Icon(
-            imageVector = Icons.Default.ChevronRight,
-            contentDescription = "Navigate",
-            tint = Color.Gray
-        )
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant
+            ),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(content = content)
+        }
     }
+}
 
-    Divider(color = Color.Gray.copy(alpha = 0.2f))
+@Composable
+private fun SettingsMenuItem(
+    icon: ImageVector,
+    title: String,
+    onClick: () -> Unit,
+    subtitle: String? = null,
+    showDivider: Boolean = true
+) {
+    Column {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(
+                        MaterialTheme.colorScheme.primaryContainer,
+                        RoundedCornerShape(12.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                if (subtitle != null) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Icon(
+                imageVector = Icons.Default.ChevronRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        if (showDivider) {
+            HorizontalDivider(
+                modifier = Modifier.padding(start = 72.dp),
+                color = MaterialTheme.colorScheme.outlineVariant
+            )
+        }
+    }
 }
