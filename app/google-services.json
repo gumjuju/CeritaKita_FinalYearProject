@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "430716799468",
+    "project_id": "ceritakita-9f4c7",
+    "storage_bucket": "ceritakita-9f4c7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:430716799468:android:1cb1d207707ed7222998c9",
+        "android_client_info": {
+          "package_name": "com.example.ceritakita"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "430716799468-pa1p3ua29s5ssa383v6m5p6br12jtavq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ceritakita",
+            "certificate_hash": "6d25ce3d90453f59569f0626c34b16796e443d5b"
+          }
+        },
+        {
+          "client_id": "430716799468-o1dbb07bkl3c3173t2756t4k2kh5eoa5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZU6L0AuZ-huhDDls1d7TrQsWnMn3M1tg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "430716799468-o1dbb07bkl3c3173t2756t4k2kh5eoa5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
